@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flow PT</title>
+<style>
+:root{--bg:#fbf6f3;--card:#fff;--tx:#2a2325;--mut:#7a6d70;--ac:#b83a62;--on:#fff;--ac2:#f6dbe4;--bd:#eaded9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1618;--card:#271f22;--tx:#f3eaed;--mut:#b3a4a9;--ac:#ee7a9d;--on:#2a1019;--ac2:#3b2630;--bd:#3a2e33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1618;--card:#271f22;--tx:#f3eaed;--mut:#b3a4a9;--ac:#ee7a9d;--on:#2a1019;--ac2:#3b2630;--bd:#3a2e33;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:96px}
+main{max-width:560px;margin:0 auto;padding:20px 16px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:20px 0 8px}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin:12px 0}
+.bar{height:10px;border-radius:6px;background:var(--ac2);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+.btn{min-height:46px;background:var(--ac);color:var(--on);border:0;border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer}
+.btn.alt{background:var(--ac2);color:var(--tx)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+label.f{display:block;font-size:14px;color:var(--mut);margin:10px 0 0}
+select,input[type=number],input[type=text],textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);margin-top:4px}
+details{border-top:1px solid var(--bd);padding:8px 0}summary{font-weight:600;cursor:pointer}
+.ex{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:8px 0}.ex input[type=checkbox]{width:26px;height:26px;accent-color:var(--ac)}
+.ex.d span:first-of-type{text-decoration:line-through;color:var(--mut)}
+.m{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin-top:10px}
+.m b{display:block;font-size:20px}.m span{font-size:12px;color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.chip{white-space:nowrap;border:1px solid var(--bd);background:var(--card);border-radius:20px;padding:6px 12px;cursor:pointer}
+.out{white-space:pre-wrap;margin-top:8px}.spark{vertical-align:middle}.ex span:first-of-type{flex:1 1 140px}input.kg{height:38px!important}.hero{background:linear-gradient(135deg,var(--ac2),var(--card));border:1px solid var(--bd);border-radius:20px;padding:18px;margin:12px 0}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:12px 18px;border-radius:20px;z-index:5;max-width:90%;text-align:center}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}input.kg{width:64px!important;padding:4px 6px!important;margin:0!important}.b{padding:10px 14px;border-radius:16px;margin:8px 0;max-width:88%;white-space:pre-wrap}
+.b.u{background:var(--ac);color:var(--on);margin-left:auto}.b.a{background:var(--card);border:1px solid var(--bd)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;background:var(--card);border-top:1px solid var(--bd);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:130px;border:0;background:none;border-radius:12px;padding:8px 4px;font-size:13px;color:var(--mut);cursor:pointer}
+nav button.on{background:var(--ac2);color:var(--tx);font-weight:700}
+nav button span{display:block;font-size:20px}
+</style>
+</head>
+<body>
+<main id="v"></main>
+<nav id="nav"></nav>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={name:'',age:30,h:168,w:65,act:1.4,mal:'håll',days:3,place:'hemma',level:'nybörjare',done:{},phase:'',diet:'allmänt',inj:'',plan:null,water:{},logs:{},ad:{},en:{},chat:[]};
+try{const r=localStorage.getItem('flowpt');if(r)S={...S,...JSON.parse(r)}}catch(e){}
+const save=()=>{try{localStorage.setItem('flowpt',JSON.stringify(S))}catch(e){}};
+const PL={hemma:[
+{t:'Helkropp A',ex:[['Knäböj med kroppsvikt','3 x 12'],['Armhävningar mot bänk','3 x 10'],['Glute bridge','3 x 15'],['Rodd med vattenflaskor','3 x 12'],['Plankan','3 x 30 s']]},
+{t:'Helkropp B',ex:[['Utfallssteg','3 x 10 per ben'],['Axelpress med flaskor','3 x 12'],['Rumänsk marklyft med flaskor','3 x 12'],['Dead bug','3 x 10'],['Sidoplanka','2 x 20 s per sida']]},
+{t:'Rörlighet och promenad',ex:[['Rask promenad','30 min'],['Höftöppnare','2 x 45 s per sida'],['Katt och ko','2 x 10'],['Bäckenbottenövning','3 x 10']]}],
+gym:[
+{t:'Ben och rumpa',ex:[['Knäböj','3 x 8'],['Hip thrust','3 x 10'],['Rumänsk marklyft','3 x 10'],['Benpress','3 x 12'],['Vadpress','3 x 15']]},
+{t:'Överkropp',ex:[['Hantelpress','3 x 10'],['Sittande rodd','3 x 10'],['Axelpress','3 x 10'],['Latsdrag','3 x 10'],['Triceps pushdown','2 x 12']]},
+{t:'Helkropp',ex:[['Marklyft','3 x 6'],['Utfall med hantlar','3 x 10'],['Chins med gummiband','3 x 6'],['Kabelrotation','3 x 12'],['Intervaller på cykel','10 min']]}]};
+const TIPS=['Styrketräning stärker skelettet. Det är extra viktigt för kvinnor inför klimakteriet.','Ta med protein till varje mål. Det hjälper musklerna att återhämta sig.','Din energi ändras under menscykeln. Anpassa passen efter hur du mår.','Sömn är en del av träningen. Sikta på 7 till 9 timmar.','Bäckenbottenträning gör nytta oavsett ålder eller om du fött barn.','Järn och D-vitamin är vanliga brister. Fråga vården om du ofta är trött.','Vila är inte lat. En vilodag gör nästa pass bättre.'];
+const wk=Math.floor(Date.now()/6048e5),k=(i,j)=>wk+'-'+i+'-'+j;
+const sess=()=>S.plan&&S.plan.length?S.plan:Array.from({length:S.days},(_,i)=>PL[S.place][i%3]);
+const td=()=>new Date().toISOString().slice(0,10);
+const streak=()=>{let n=0,d=new Date();if(!S.ad[td()])d.setDate(d.getDate()-1);while(S.ad[d.toISOString().slice(0,10)]){n++;d.setDate(d.getDate()-1)}return n};
+const PH={'':'Välj var du är i livet för mer anpassade råd.',mens:'Lyssna på kroppen. Promenad, rörlighet och lätt styrka funkar bra.',follikel:'Ofta mer energi. Bra tid för tunga pass och nya rekord.',ägglossning:'Många har toppenergi nu. Var extra noga med uppvärmningen.',luteal:'Energin kan sjunka. Behåll rutinen men sänk intensiteten om du behöver.',graviditet:'Prata med barnmorskan innan du ändrar träningen. Undvik hårda magövningar och långa stunder på rygg.',efter:'Börja med bäckenbotten och djupa magmuskler. Få klartecken från vården innan tyngre träning.',klimakteriet:'Prioritera styrketräning och protein för skelett och muskler.'};
+const lastKg=n=>{const a=(S.logs[n]||[]).map(x=>x.kg);if(!a.length)return'';const r=a.slice(-8),mx=Math.max(...r),mn=Math.min(...r),p=r.map((v,i)=>`${i*10},${mx===mn?10:20-(v-mn)/(mx-mn)*18}`).join(' ');return `<svg class="spark" width="${(r.length-1)*10+2}" height="22"><polyline fill="none" stroke="var(--ac)" stroke-width="2" points="${p}"/></svg> ${a[a.length-1]} kg`};
+let NUT=null,rt;
+const bad=()=>{const L=Object.values(S.logs).reduce((a,x)=>a+x.length,0),D=Object.keys(S.ad).length,s=streak(),o=[];if(D>=1)o.push(['🌱 Första steget','Första träningen']);if(s>=3)o.push(['🔥 3 i rad','3 dagar i rad']);if(s>=7)o.push(['🏆 Veckan i rad','7 dagar i rad']);if(D>=10)o.push(['💪 10 träningsdagar','10 dagar totalt']);if(L>=10)o.push(['📈 Vikterna rullar','10 loggade vikter']);if((S.water[td()]||0)>=8)o.push(['💧 Vattenhjälte','8 glas idag']);if(Object.keys(S.en).length>=5)o.push(['🧘 Lyssnar på kroppen','5 incheckningar']);return o};
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;d.setAttribute('role','status');document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+async function how(n){const h=$('#how');h.hidden=false;h.textContent='Hämtar tips...';h.scrollIntoView({block:'center',behavior:'smooth'});if(!sample){h.textContent='AI-tränaren är inte tillgänglig just nu.';return}try{const r=await sample('Förklara övningen "'+n+'" för en nybörjare på enkel svenska i högst 70 ord utan markdown: startposition, rörelse, vanligt misstag och en lättare variant. Nivå: '+S.level+'. Begränsningar: '+(S.inj||'inga')+'.');h.textContent=n+'\n'+r.text}catch(e){h.textContent='Något gick fel. Försök igen.'}}
+document.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#send').click()}});
+function rest(s){clearInterval(rt);rt=setInterval(()=>{const e=$('#rest');if(!e){clearInterval(rt);return}e.textContent=s>0?'Vila: '+s+' s':'Kör nästa set!';if(s--<0)clearInterval(rt)},1000)}
+async function gen(b){const w=b.dataset.gen;if(w==='reset'){S.plan=null;save();return go('tr')}
+if(!sample)return alert('AI-tränaren är inte tillgänglig just nu.');b.disabled=true;b.textContent='Jobbar...';
+try{if(w==='plan'){const r=await sample.json(SYS()+`\n\nSkapa ett träningsprogram med exakt ${S.days} pass. Önskemål: ${S.inj||'inga'}. Svara endast med JSON: [{"t":"passnamn","ex":[["övning","3 x 10"]]}] med 4 till 6 övningar per pass.`,{cache:false});if(Array.isArray(r)&&r.length){S.plan=r.slice(0,5).map(s=>({t:String(s.t),ex:(s.ex||[]).slice(0,8).map(e=>[String(e[0]),String(e[1])])}));save()}}
+else{const p=w==='adapt'?`Min energi idag är ${{1:'låg',2:'okej',3:'hög'}[S.en[td()]]}. Anpassa mitt nästa pass (${sess().find((s,i)=>s.ex.some((_,j)=>!S.done[k(i,j)]))?.t||'valfritt'}) efter det och min livsfas. Säg vad jag kan sänka eller öka och ge ett lugnare alternativ. Högst 90 ord.`:w==='sum'?`Skriv en kort peppande veckosammanfattning. Statistik: ${sess().reduce((a,s,i)=>a+s.ex.filter((_,j)=>S.done[k(i,j)]).length,0)} av ${sess().reduce((a,s)=>a+s.ex.length,0)} övningar klara, streak ${streak()} dagar, vatten idag ${S.water[td()]||0} glas. Berömma det som gått bra och föreslå en sak att ändra.`:`Skapa en matplan för 3 dagar och en inköpslista. Mål: ${NUT?NUT.kc+' kcal, '+NUT.p+' g protein':'okänt'}. Enkla recept, högst 220 ord.`;const r=await sample(SYS()+'\n\n'+p,{cache:false});aiOut[w]=r.text}}
+catch(e){alert('Något gick fel. Försök igen.')}
+go(tab)}
+const $=s=>document.querySelector(s);
+let tab='idag',hist=S.chat||[],busy=false,sample=null,aiOut={};
+const TABS=[['idag','🌸','Idag'],['tr','🏋️','Träning'],['kost','🥗','Kost'],['ai','💬','AI-PT']];
+function go(t){tab=t;$('#nav').innerHTML=TABS.map(x=>`<button data-go="${x[0]}" class="${x[0]===t?'on':''}"><span>${x[1]}</span>${x[2]}</button>`).join('');
+$('#v').innerHTML={idag:vIdag,tr:vTr,kost:vKost,ai:vAi}[t]();if(t==='kost')calc();if(t==='ai')log();window.scrollTo(0,0)}
+function vIdag(){const p=sess(),tot=p.reduce((a,s)=>a+s.ex.length,0),dn=p.reduce((a,s,i)=>a+s.ex.filter((_,j)=>S.done[k(i,j)]).length,0),n=p.findIndex((s,i)=>s.ex.some((_,j)=>!S.done[k(i,j)]));
+return `<h1>Hej${S.name?' '+esc(S.name):''}!</h1><p class="mut">Din personliga tränare för träning, kost och återhämtning.</p>
+${S.ob?'':`<div class="hero"><h2 style="margin:0 0 4px">Välkommen!</h2><p class="mut" style="margin:0">Fyra snabba val så anpassar vi appen efter dig. Du kan ändra allt senare.</p><label class="f">Vad heter du?<input type="text" data-set="name" value="${esc(S.name)}"></label><label class="f">Var vill du träna?<select data-set="place"><option value="hemma">Hemma</option><option value="gym">På gym</option></select></label><label class="f">Hur många pass per vecka känns rimligt?<select data-set="days" data-num="1"><option>2</option><option selected>3</option><option>4</option></select></label><label class="f">Hur van är du?<select data-set="level"><option>nybörjare</option><option>van</option><option>avancerad</option></select></label><div class="row"><button class="btn" data-ob="1">Kom igång</button></div></div>`}
+<div class="card"><b>Veckans progress</b><div class="mut">${dn} av ${tot} övningar klara</div><div class="bar" style="margin-top:8px"><i style="width:${tot?Math.round(dn/tot*100):0}%"></i></div></div>
+<div class="card"><b>${n<0?'Veckan är klar. Bra jobbat!':'Nästa pass: '+esc(p[n].t)}</b><div class="mut">${n<0?'Ta det lugnt eller be AI-PT om ett extra pass.':p[n].ex.length+' övningar, ungefär 40 minuter'}</div><div class="row"><button class="btn" data-go="tr">Öppna träning</button><button class="btn alt" data-go="ai">Fråga AI-PT</button></div></div>
+<div class="card"><b>Hur känns kroppen idag?</b><div class="row">${[['1','😴 Slut'],['2','🙂 Okej'],['3','💪 Stark']].map(o=>`<button class="btn ${S.en[td()]===o[0]?'':'alt'}" data-en="${o[0]}">${o[1]}</button>`).join('')}</div>${S.en[td()]==='1'?'<p style="margin:10px 0 0"><b>Mjukt 10-minuterspass:</b> 5 min promenad, 2 x 10 katt och ko, 2 x 10 glute bridge och 2 x 45 s höftöppnare. Det räknas!</p>':''}${S.en[td()]?'<div class="row"><button class="btn" data-gen="adapt">Anpassa nästa pass efter mig</button></div>':''}<div class="out">${esc(aiOut.adapt||'')}</div></div>
+<div class="card"><b>Dina märken</b><div class="row">${bad().map(b=>`<span class="chip" title="${b[1]}">${b[0]}</span>`).join('')||'<span class="mut">Dina första märken dyker upp snart.</span>'}</div></div>
+<div class="card"><b>🔥 ${streak()} dagars streak</b><div class="mut">Bocka av en övning eller logga en vikt för att hålla den vid liv.</div></div>
+<div class="card"><label class="f">Livsfas<select data-set="phase">${[['','Ej angiven'],['mens','Mens'],['follikel','Före ägglossning'],['ägglossning','Ägglossning'],['luteal','Efter ägglossning'],['graviditet','Gravid'],['efter','Efter förlossning'],['klimakteriet','Klimakteriet']].map(o=>`<option value="${o[0]}" ${S.phase===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label><p class="mut" style="margin:8px 0 0">${PH[S.phase]}</p></div>
+<div class="card"><b>💧 Vatten idag: ${S.water[td()]||0} glas</b><div class="row"><button class="btn alt" data-water="1">+1 glas</button><button class="btn alt" data-water="-1">-1</button></div></div>
+<div class="card"><button class="btn" data-gen="sum">Veckosammanfattning från AI-PT</button><div class="out">${esc(aiOut.sum||'')}</div></div>
+<div class="card"><b>Dagens tips</b><p style="margin:6px 0 0">${TIPS[new Date().getDay()]}</p></div>`}
+function vTr(){const p=sess();return `<h1>Träning</h1><p class="mut">Ett enkelt veckoprogram. Bocka av när du är klar.</p>
+<div class="card"><label class="f">Var tränar du?<select data-set="place"><option value="hemma" ${S.place==='hemma'?'selected':''}>Hemma</option><option value="gym" ${S.place==='gym'?'selected':''}>Gym</option></select></label>
+<label class="f">Pass per vecka<select data-set="days" data-num="1">${[2,3,4,5].map(d=>`<option ${S.days===d?'selected':''}>${d}</option>`).join('')}</select></label>
+<label class="f">Nivå<select data-set="level">${['nybörjare','van','avancerad'].map(l=>`<option ${S.level===l?'selected':''}>${l}</option>`).join('')}</select></label>
+<p class="mut" style="margin:10px 0 0">${{nybörjare:'Börja lätt. Sikta på att orka 2 till 3 reps till.',van:'Öka vikten när sista setet känns lätt.',avancerad:'Lägg på ett extra set på grundövningarna.'}[S.level]}</p></div>
+<div class="card"><b>AI-program och vila</b><label class="f">Mål, skador eller önskemål<textarea rows="2" data-set="inj" placeholder="T.ex. ont i knät, vill bli starkare i rumpan">${esc(S.inj)}</textarea></label><div class="row"><button class="btn" data-gen="plan">Skapa mitt program</button>${S.plan?'<button class="btn alt" data-gen="reset">Standardprogram</button>':''}<button class="btn alt" data-rest="60">Vila 60 s</button></div><div class="mut" id="rest"></div></div>
+<div class="card out" id="how" hidden></div>
+<div class="card">${p.map((s,i)=>`<details open><summary>Pass ${i+1}: ${s.t}</summary>${s.ex.map((e,j)=>`<label class="ex ${S.done[k(i,j)]?'d':''}"><input type="checkbox" data-chk="${i}-${j}" ${S.done[k(i,j)]?'checked':''}><span>${e[0]}</span><span class="mut">${e[1]}</span><button type="button" class="chip" data-how="${esc(e[0])}" aria-label="Så gör du övningen">?</button><input class="kg" type="number" step="0.5" placeholder="kg" data-kg="${esc(e[0])}"><span class="mut">${lastKg(e[0])}</span></label>`).join('')}</details>`).join('')}</div>
+<p class="mut">Värm upp i 5 minuter. Sluta om du får skarp smärta.</p>`}
+function vKost(){const o=(v,t)=>`<option value="${v}" ${S.act==v?'selected':''}>${t}</option>`;return `<h1>Kost</h1><p class="mut">Få en uppskattning av ditt dagliga behov.</p>
+<div class="card"><div class="row"><label class="f" style="flex:1">Ålder<input type="number" data-set="age" data-num="1" value="${S.age}"></label><label class="f" style="flex:1">Längd (cm)<input type="number" data-set="h" data-num="1" value="${S.h}"></label><label class="f" style="flex:1">Vikt (kg)<input type="number" data-set="w" data-num="1" value="${S.w}"></label></div>
+<label class="f">Aktivitet<select data-set="act" data-num="1">${o(1.2,'Mest stillasittande')}${o(1.4,'Lätt aktiv, 1 till 3 pass')}${o(1.55,'Aktiv, 3 till 5 pass')}${o(1.7,'Mycket aktiv')}</select></label>
+<label class="f">Mål<select data-set="mal"><option value="håll" ${S.mal==='håll'?'selected':''}>Hålla vikten</option><option value="fett" ${S.mal==='fett'?'selected':''}>Minska fett försiktigt</option><option value="muskler" ${S.mal==='muskler'?'selected':''}>Bygga muskler</option></select></label></div>
+<div class="card"><label class="f">Vill du se siffror?<select data-set="nums"><option value="1" ${S.nums!=='0'?'selected':''}>Ja, visa kalorier och protein</option><option value="0" ${S.nums==='0'?'selected':''}>Nej, jag vill slippa siffror</option></select></label></div>
+<div class="card" id="res"></div>
+<div class="card"><label class="f">Kostpreferens<select data-set="diet">${['allmänt','vegetarisk','vegan','laktosfri','glutenfri'].map(d=>`<option ${S.diet===d?'selected':''}>${d}</option>`).join('')}</select></label><div class="row"><button class="btn" data-gen="meal">Skapa matplan och inköpslista</button></div><div class="out">${esc(aiOut.meal||'')}</div></div>
+<h2>Tallriksmodellen</h2><div class="card">Halva tallriken grönsaker, en fjärdedel protein (ägg, fisk, kyckling, baljväxter), en fjärdedel kolhydrater (potatis, ris, fullkorn). Lägg till nyttigt fett som olivolja eller nötter.</div>
+<p class="mut">Detta är en uppskattning och ersätter inte en dietist. Om kalorier och siffror stressar dig, hoppa över dem och prata med vården.</p>`}
+function calc(){if(S.nums==='0'){NUT=null;$('#res').innerHTML='<b>Siffror är dolda</b><p class="mut" style="margin:6px 0 0">Du behöver inte räkna något. Följ tallriksmodellen nedan och ät regelbundet.</p>';return}const {age,h,w}=S;if(!(age>0&&h>0&&w>0)){$('#res').textContent='Fyll i alla värden.';return}
+const t=(10*w+6.25*h-5*age-161)*S.act,kc=Math.max(1200,Math.round(t*({fett:.85,håll:1,muskler:1.08}[S.mal])/10)*10),p=Math.round(w*(S.mal==='håll'?1.4:1.8)),f=Math.round(kc*.28/9),c=Math.max(0,Math.round((kc-p*4-f*9)/4));
+NUT={kc,p,c,f};$('#res').innerHTML=`<b>Ditt dagliga behov</b><div class="m"><div><b>${kc}</b><span>kcal</span></div><div><b>${p} g</b><span>protein</span></div><div><b>${c} g</b><span>kolhydrater</span></div><div><b>${f} g</b><span>fett</span></div></div><p class="mut" style="margin:10px 0 0">Drick gärna ${(w*0.033).toFixed(1).replace('.',',')} liter vatten per dag.</p>`}
+function vAi(){const q=['Gör ett pass på 30 minuter hemma','Vad ska jag äta efter träning?','Hur tränar jag under mens?','Bäckenbotten efter förlossning','Styrketräning i klimakteriet'];
+return `<h1>Din AI-PT</h1><p class="mut">Fråga om träning, kost, återhämtning och allt däremellan.</p><div class="chips">${q.map(x=>`<button class="chip" data-ask="${esc(x)}">${esc(x)}</button>`).join('')}</div><div id="log"></div>
+${sample?'':'<p class="mut" id="nos">AI-tränaren är inte tillgänglig i den här vyn just nu.</p>'}
+<div class="card"><textarea id="q" rows="2" aria-label="Din fråga" placeholder="Skriv din fråga..."></textarea><div class="row"><button class="btn" id="send">Skicka</button><button class="btn alt" id="clr">Rensa chatten</button></div></div>
+<p class="mut">Allmänna råd. Ersätter inte läkare eller dietist.</p>`}
+function log(){const l=$('#log');if(!l)return;l.innerHTML='';if(!hist.length){const g=document.createElement('div');g.className='b a';g.textContent='Hej! Jag är din AI-PT. Du kan fråga mig om träning, mat, mens, graviditet eller återhämtning. Inga frågor är för små.';l.appendChild(g)}hist.forEach(m=>{const d=document.createElement('div');d.className='b '+(m.role==='user'?'u':'a');d.textContent=m.content;l.appendChild(d)})}
+const SYS=()=>`Du är Flow, en peppig men saklig personlig tränare och kostrådgivare för kvinnor. Svara på naturlig, enkel svenska, högst cirka 150 ord, utan markdown och utan listtecken. Ta hänsyn till menscykel, graviditet, efter förlossning, bäckenbotten, klimakteriet, järn och benhälsa när det är relevant. Ge aldrig extrema dieter eller mål under 1200 kcal. Vid smärta, skada, graviditetskomplikationer, sjukdom eller tecken på ätstörning ska du vänligt rekommendera kontakt med vården. Du är ingen läkare. Om det passar, avsluta med ett litet konkret nästa steg. Användarens profil: ${S.name||'okänt namn'}, ${S.age} år, ${S.h} cm, ${S.w} kg, tränar ${S.place}, ${S.days} pass per vecka, nivå ${S.level}. Livsfas: ${S.phase||'ej angiven'}. Kost: ${S.diet}. Skador eller begränsningar: ${S.inj||'inga angivna'}.`;
+async function ask(t){t=(t||'').trim();if(!t||busy)return;if(!sample){alert('AI-tränaren är inte tillgänglig just nu.');return}
+busy=true;hist.push({role:'user',content:t});const a={role:'assistant',content:'Tänker...'};hist.push(a);log();
+const m=hist.slice(0,-1).slice(-11).map(x=>({...x}));m[0].content=SYS()+'\n\nFråga: '+m[0].content;
+try{const r=await sample(m,{cache:false,onText:({text})=>{a.content=text;const e=$('#log')?.lastChild;if(e)e.textContent=text}});a.content=r.text||a.content}
+catch(e){a.content=e&&e.code==='rate_limited'?'Du har skickat många frågor. Vänta en stund och försök igen.':'Något gick fel. Försök igen om en liten stund.'}
+busy=false;S.chat=hist.slice(-20);save();log();$('#log')?.lastChild?.scrollIntoView({block:'end'})}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);const a=e.target.closest('[data-ask]');if(a)return ask(a.dataset.ask);const en=e.target.closest('[data-en]');if(en){S.en[td()]=en.dataset.en;save();return go('idag')}const ob=e.target.closest('[data-ob]');if(ob){S.ob=1;save();return go('idag')}const hw=e.target.closest('[data-how]');if(hw)return how(hw.dataset.how);if(e.target.id==='clr'){hist=[];S.chat=[];save();return log()}const wt=e.target.closest('[data-water]');if(wt){S.water[td()]=Math.max(0,(S.water[td()]||0)+ +wt.dataset.water);save();return go('idag')}const gn=e.target.closest('[data-gen]');if(gn)return gen(gn);const rs=e.target.closest('[data-rest]');if(rs)return rest(+rs.dataset.rest);if(e.target.id==='send'){const q=$('#q');const t=q.value;q.value='';ask(t)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.kg){if(t.value){const pr=(S.logs[t.dataset.kg]||[]).length&&+t.value>Math.max(...S.logs[t.dataset.kg].map(x=>x.kg));(S.logs[t.dataset.kg]=S.logs[t.dataset.kg]||[]).push({d:td(),kg:+t.value});if(pr)toast('Nytt rekord! 🎉');S.ad[td()]=1;save();go('tr')}return}if(t.dataset.chk){const[i,j]=t.dataset.chk.split('-');S.done[k(i,j)]=t.checked;if(t.checked)S.ad[td()]=1;save();if(t.checked&&sess()[i].ex.every((_,x)=>S.done[k(i,x)]))toast('Passet är klart. Bra jobbat! 🎉');return go('tr')}
+if(t.dataset.set){S[t.dataset.set]=t.dataset.num?+t.value:t.value;save();if(tab==='tr'&&t.dataset.set!=='inj')go('tr');if(tab==='idag'&&S.ob)go('idag');if(tab==='kost')calc()}});
+document.addEventListener('input',e=>{const t=e.target;if(tab==='kost'&&t.dataset.num){S[t.dataset.set]=+t.value;save();calc()}});
+go('idag');
+sample=Object.assign(async(input,o={})=>{const r=await fetch('/api/pt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:typeof input==='string'?[{role:'user',content:input}]:input})});let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw{code:r.status===429?'rate_limited':'error',message:d.error||''};if(o&&o.onText)o.onText({text:d.text});return{text:d.text}},{json:async(i,o)=>{const r=await sample(i,o);return JSON.parse(r.text.replace(/```json|```/g,'').trim())}});
+</script>
+</body>
+</html>
